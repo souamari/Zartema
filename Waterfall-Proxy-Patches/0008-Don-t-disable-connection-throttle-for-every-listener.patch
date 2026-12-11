@@ -1,4 +1,4 @@
-From 072649e82e264b0243d2fc8795d7ebfd392fc925 Mon Sep 17 00:00:00 2001
+From 7b00f731a0ec8a64d53c8e52c33fb2774b3f2ba3 Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Thu, 5 Nov 2020 21:33:37 -0300
 Subject: [PATCH] Don't disable connection throttle for every listener when
@@ -6,10 +6,10 @@ Subject: [PATCH] Don't disable connection throttle for every listener when
 
 
 diff --git a/proxy/src/main/java/net/md_5/bungee/BungeeCord.java b/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
-index 3c9570d5..1a534ff7 100644
+index 2591522f..28fc717e 100644
 --- a/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
 +++ b/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
-@@ -340,12 +340,12 @@ public class BungeeCord extends ProxyServer
+@@ -333,12 +333,12 @@ public class BungeeCord extends ProxyServer
              if ( info.isProxyProtocol() )
              {
                  getLogger().log( Level.WARNING, "Using PROXY protocol for listener {0}, please ensure this listener is adequately firewalled.", info.getSocketAddress() );
@@ -25,7 +25,7 @@ index 3c9570d5..1a534ff7 100644
  
              ChannelFutureListener listener = new ChannelFutureListener()
 diff --git a/proxy/src/main/java/net/md_5/bungee/netty/PipelineUtils.java b/proxy/src/main/java/net/md_5/bungee/netty/PipelineUtils.java
-index 937c0028..c80bc045 100644
+index 642dfbce..e88077a5 100644
 --- a/proxy/src/main/java/net/md_5/bungee/netty/PipelineUtils.java
 +++ b/proxy/src/main/java/net/md_5/bungee/netty/PipelineUtils.java
 @@ -65,13 +65,14 @@ public class PipelineUtils

@@ -1,4 +1,4 @@
-From 9c2ddd9e58ca5f7a62f9233977b10b41b865c6df Mon Sep 17 00:00:00 2001
+From 737d8a04d1f982f81e39473ccd9ccd878a0b6f22 Mon Sep 17 00:00:00 2001
 From: Troy Frew <fuzzy_bot@arenaga.me>
 Date: Tue, 15 Nov 2016 10:31:04 -0500
 Subject: [PATCH] 1.7.x Protocol Patch
@@ -102,10 +102,10 @@ index 00000000..8725090e
 +    }
 +}
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/DefinedPacket.java b/protocol/src/main/java/net/md_5/bungee/protocol/DefinedPacket.java
-index edb07bbf..0b024ab4 100644
+index 486dfad2..efabf5e8 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/DefinedPacket.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/DefinedPacket.java
-@@ -641,6 +641,11 @@ public abstract class DefinedPacket
+@@ -628,6 +628,11 @@ public abstract class DefinedPacket
          read( buf );
      }
  
@@ -117,7 +117,7 @@ index edb07bbf..0b024ab4 100644
      public void write(ByteBuf buf)
      {
          throw new UnsupportedOperationException( "Packet must implement write method" );
-@@ -656,6 +661,11 @@ public abstract class DefinedPacket
+@@ -643,6 +648,11 @@ public abstract class DefinedPacket
          write( buf );
      }
  
@@ -130,10 +130,10 @@ index edb07bbf..0b024ab4 100644
      {
          return null;
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/MinecraftDecoder.java b/protocol/src/main/java/net/md_5/bungee/protocol/MinecraftDecoder.java
-index 15832a8c..644a190c 100644
+index 67830754..8b21c2f3 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/MinecraftDecoder.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/MinecraftDecoder.java
-@@ -60,7 +60,7 @@ public class MinecraftDecoder extends MessageToMessageDecoder<ByteBuf>
+@@ -57,7 +57,7 @@ public class MinecraftDecoder extends MessageToMessageDecoder<ByteBuf>
              {
                  packetTypeInfo = packet.getClass();
                  doLengthSanityChecks(in, packet, prot.getDirection(), packetId); // Waterfall: Additional DoS mitigations
@@ -155,10 +155,10 @@ index b9d6fb00..1742c360 100644
      }
  }
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java b/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
-index 896466ec..8bd75255 100644
+index 344fd627..a69be429 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
-@@ -79,7 +79,7 @@ public enum Protocol
+@@ -81,7 +81,7 @@ public enum Protocol
              TO_SERVER.registerPacket(
                      Handshake.class,
                      Handshake::new,
@@ -167,7 +167,7 @@ index 896466ec..8bd75255 100644
              );
          }
      },
-@@ -96,7 +96,7 @@ public enum Protocol
+@@ -98,7 +98,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      KeepAlive.class,
                      KeepAlive::new,
@@ -176,7 +176,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x1F ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x21 ),
                      map( ProtocolConstants.MINECRAFT_1_14, 0x20 ),
-@@ -119,7 +119,7 @@ public enum Protocol
+@@ -122,7 +122,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      Login.class,
                      Login::new,
@@ -185,7 +185,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x23 ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x25 ),
                      map( ProtocolConstants.MINECRAFT_1_15, 0x26 ),
-@@ -142,7 +142,7 @@ public enum Protocol
+@@ -146,7 +146,7 @@ public enum Protocol
                      Chat.class,
                      Chat::new,
                      RegisterType.ENCODE,
@@ -194,7 +194,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x0F ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x0E ),
                      map( ProtocolConstants.MINECRAFT_1_15, 0x0F ),
-@@ -153,7 +153,7 @@ public enum Protocol
+@@ -157,7 +157,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      Respawn.class,
                      Respawn::new,
@@ -203,7 +203,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x33 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x34 ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x35 ),
-@@ -191,7 +191,7 @@ public enum Protocol
+@@ -197,7 +197,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      PlayerListItem.class, // PlayerInfo
                      PlayerListItem::new,
@@ -212,7 +212,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x2D ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x2E ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x30 ),
-@@ -207,7 +207,7 @@ public enum Protocol
+@@ -213,7 +213,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      TabCompleteResponse.class,
                      TabCompleteResponse::new,
@@ -221,7 +221,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x0E ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x10 ),
                      map( ProtocolConstants.MINECRAFT_1_15, 0x11 ),
-@@ -223,7 +223,7 @@ public enum Protocol
+@@ -230,7 +230,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      ScoreboardObjective.class,
                      ScoreboardObjective::new,
@@ -230,7 +230,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x3F ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x41 ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x42 ),
-@@ -246,7 +246,7 @@ public enum Protocol
+@@ -254,7 +254,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      ScoreboardScore.class,
                      ScoreboardScore::new,
@@ -239,7 +239,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x42 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x44 ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x45 ),
-@@ -280,7 +280,7 @@ public enum Protocol
+@@ -290,7 +290,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      ScoreboardDisplay.class,
                      ScoreboardDisplay::new,
@@ -248,7 +248,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x38 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x3A ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x3B ),
-@@ -303,7 +303,7 @@ public enum Protocol
+@@ -314,7 +314,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      Team.class,
                      Team::new,
@@ -257,7 +257,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x41 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x43 ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x44 ),
-@@ -326,7 +326,7 @@ public enum Protocol
+@@ -338,7 +338,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      PluginMessage.class,
                      PluginMessage::new,
@@ -266,7 +266,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x18 ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x19 ),
                      map( ProtocolConstants.MINECRAFT_1_14, 0x18 ),
-@@ -345,7 +345,7 @@ public enum Protocol
+@@ -358,7 +358,7 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      Kick.class,
                      Kick::new,
@@ -275,7 +275,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x1A ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x1B ),
                      map( ProtocolConstants.MINECRAFT_1_14, 0x1A ),
-@@ -366,7 +366,7 @@ public enum Protocol
+@@ -380,7 +380,7 @@ public enum Protocol
                      Title.class,
                      Title::new,
                      RegisterType.ENCODE,
@@ -284,7 +284,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_12, 0x47 ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x48 ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x4B ),
-@@ -455,7 +455,7 @@ public enum Protocol
+@@ -474,7 +474,7 @@ public enum Protocol
                      PlayerListHeaderFooter.class,
                      PlayerListHeaderFooter::new,
                      RegisterType.ENCODE,
@@ -293,7 +293,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x48 ),
                      map( ProtocolConstants.MINECRAFT_1_9_4, 0x47 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x49 ),
-@@ -483,7 +483,7 @@ public enum Protocol
+@@ -503,7 +503,7 @@ public enum Protocol
                      EntityStatus.class,
                      EntityStatus::new,
                      RegisterType.ENCODE,
@@ -302,7 +302,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x1B ),
                      map( ProtocolConstants.MINECRAFT_1_13, 0x1C ),
                      map( ProtocolConstants.MINECRAFT_1_14, 0x1B ),
-@@ -677,7 +677,7 @@ public enum Protocol
+@@ -712,7 +712,7 @@ public enum Protocol
              TO_SERVER.registerPacket(
                      KeepAlive.class,
                      KeepAlive::new,
@@ -311,7 +311,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x0B ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x0C ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x0B ),
-@@ -698,7 +698,7 @@ public enum Protocol
+@@ -733,7 +733,7 @@ public enum Protocol
              );
              TO_SERVER.registerPacket( Chat.class,
                      Chat::new,
@@ -320,7 +320,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x02 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x03 ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x02 ),
-@@ -744,7 +744,7 @@ public enum Protocol
+@@ -781,7 +781,7 @@ public enum Protocol
              TO_SERVER.registerPacket(
                      TabCompleteRequest.class,
                      TabCompleteRequest::new,
@@ -329,7 +329,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x01 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x02 ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x01 ),
-@@ -763,7 +763,7 @@ public enum Protocol
+@@ -800,7 +800,7 @@ public enum Protocol
              TO_SERVER.registerPacket(
                      ClientSettings.class,
                      ClientSettings::new,
@@ -338,7 +338,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x04 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x05 ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x04 ),
-@@ -781,7 +781,7 @@ public enum Protocol
+@@ -818,7 +818,7 @@ public enum Protocol
              TO_SERVER.registerPacket(
                      PluginMessage.class,
                      PluginMessage::new,
@@ -347,7 +347,7 @@ index 896466ec..8bd75255 100644
                      map( ProtocolConstants.MINECRAFT_1_9, 0x09 ),
                      map( ProtocolConstants.MINECRAFT_1_12, 0x0A ),
                      map( ProtocolConstants.MINECRAFT_1_12_1, 0x09 ),
-@@ -832,23 +832,23 @@ public enum Protocol
+@@ -869,23 +869,23 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      StatusResponse.class,
                      StatusResponse::new,
@@ -375,7 +375,7 @@ index 896466ec..8bd75255 100644
              );
          }
      },
-@@ -860,22 +860,22 @@ public enum Protocol
+@@ -897,22 +897,22 @@ public enum Protocol
              TO_CLIENT.registerPacket(
                      Kick.class,
                      Kick::new,
@@ -402,7 +402,7 @@ index 896466ec..8bd75255 100644
              );
              TO_CLIENT.registerPacket(
                      LoginPayloadRequest.class,
-@@ -891,12 +891,12 @@ public enum Protocol
+@@ -933,12 +933,12 @@ public enum Protocol
              TO_SERVER.registerPacket(
                      LoginRequest.class,
                      LoginRequest::new,
@@ -417,21 +417,8 @@ index 896466ec..8bd75255 100644
              );
              TO_SERVER.registerPacket(
                      LoginPayloadResponse.class,
-@@ -1161,7 +1161,11 @@ public enum Protocol
-             }
-             if ( !hasPacket(id, supportsForge) )
-             {
--                throw new BadPacketException( "Packet with id " + id + " outside of range" );
-+                if ( ProtocolConstants.isBeforeOrEq( version, ProtocolConstants.MINECRAFT_1_7_6 ) ) {
-+                    return null;
-+                } else {
-+                    throw new BadPacketException( "Packet with id " + id + " outside of range" );
-+                }
-             }
- 
-             Supplier<? extends DefinedPacket> constructor = protocolData.packetConstructors[id];
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/ProtocolConstants.java b/protocol/src/main/java/net/md_5/bungee/protocol/ProtocolConstants.java
-index 98c607cb..ebe9ce80 100644
+index 67001afb..830529fc 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/ProtocolConstants.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/ProtocolConstants.java
 @@ -7,6 +7,8 @@ public class ProtocolConstants
@@ -443,7 +430,7 @@ index 98c607cb..ebe9ce80 100644
      public static final int MINECRAFT_1_8 = 47;
      public static final int MINECRAFT_1_9 = 107;
      public static final int MINECRAFT_1_9_1 = 108;
-@@ -63,6 +65,7 @@ public class ProtocolConstants
+@@ -64,6 +66,7 @@ public class ProtocolConstants
      static
      {
          ImmutableList.Builder<String> supportedVersions = ImmutableList.<String>builder().add(
@@ -451,7 +438,7 @@ index 98c607cb..ebe9ce80 100644
                  "1.8.x",
                  "1.9.x",
                  "1.10.x",
-@@ -80,6 +83,8 @@ public class ProtocolConstants
+@@ -81,6 +84,8 @@ public class ProtocolConstants
                  "26.x"
          );
          ImmutableList.Builder<Integer> supportedVersionIds = ImmutableList.<Integer>builder().add(
@@ -605,7 +592,7 @@ index a796b0e2..9b2fbe69 100644
      public void handle(AbstractPacketHandler handler) throws Exception
      {
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/packet/EncryptionRequest.java b/protocol/src/main/java/net/md_5/bungee/protocol/packet/EncryptionRequest.java
-index 2c167475..c4459c97 100644
+index 5500e496..ae4296b0 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/packet/EncryptionRequest.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/packet/EncryptionRequest.java
 @@ -1,19 +1,19 @@
@@ -629,10 +616,10 @@ index 2c167475..c4459c97 100644
 +public class EncryptionRequest extends MultiVersionPacketV17
  {
  
-     private String serverId;
-@@ -21,6 +21,16 @@ public class EncryptionRequest extends DefinedPacket
-     private byte[] verifyToken;
-     private boolean shouldAuthenticate;
+     /**
+@@ -41,6 +41,16 @@ public class EncryptionRequest extends DefinedPacket
+         this( 0, serverId, publicKey, verifyToken, shouldAuthenticate );
+     }
  
 +    // Travertine start
 +    @Override
@@ -647,7 +634,7 @@ index 2c167475..c4459c97 100644
      @Override
      public void read(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
-@@ -33,6 +43,16 @@ public class EncryptionRequest extends DefinedPacket
+@@ -61,6 +71,16 @@ public class EncryptionRequest extends DefinedPacket
          }
      }
  
@@ -665,17 +652,18 @@ index 2c167475..c4459c97 100644
      public void write(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/packet/EncryptionResponse.java b/protocol/src/main/java/net/md_5/bungee/protocol/packet/EncryptionResponse.java
-index 8244154d..841b3ec5 100644
+index 3924e6c0..1a654f83 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/packet/EncryptionResponse.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/packet/EncryptionResponse.java
-@@ -1,5 +1,6 @@
+@@ -1,6 +1,7 @@
  package net.md_5.bungee.protocol.packet;
  
+ import com.google.common.base.Preconditions;
 +import io.github.waterfallmc.travertine.protocol.MultiVersionPacketV17;
  import io.netty.buffer.ByteBuf;
  import lombok.AllArgsConstructor;
  import lombok.Data;
-@@ -13,13 +14,23 @@ import net.md_5.bungee.protocol.ProtocolConstants;
+@@ -14,7 +15,7 @@ import net.md_5.bungee.protocol.ProtocolConstants;
  @NoArgsConstructor
  @AllArgsConstructor
  @EqualsAndHashCode(callSuper = false)
@@ -683,9 +671,10 @@ index 8244154d..841b3ec5 100644
 +public class EncryptionResponse extends MultiVersionPacketV17
  {
  
-     private byte[] sharedSecret;
-     private byte[] verifyToken;
-     private EncryptionData encryptionData;
+     /**
+@@ -40,6 +41,16 @@ public class EncryptionResponse extends DefinedPacket
+         this( sharedSecret, verifyToken, encryptionData, null, null );
+     }
  
 +    // Travertine start
 +    @Override
@@ -699,8 +688,8 @@ index 8244154d..841b3ec5 100644
 +    @Override
      public void read(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
-         sharedSecret = readArray( buf, 128 );
-@@ -32,6 +43,15 @@ public class EncryptionResponse extends DefinedPacket
+         if ( protocolVersion >= ProtocolConstants.MINECRAFT_26_4 )
+@@ -59,6 +70,15 @@ public class EncryptionResponse extends DefinedPacket
          }
      }
  
@@ -717,10 +706,10 @@ index 8244154d..841b3ec5 100644
      public void write(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/packet/EntityEffect.java b/protocol/src/main/java/net/md_5/bungee/protocol/packet/EntityEffect.java
-index d11a9ea9..07fc21b6 100644
+index c904f558..2c7b7786 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/packet/EntityEffect.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/packet/EntityEffect.java
-@@ -1,18 +1,19 @@
+@@ -1,12 +1,13 @@
  package net.md_5.bungee.protocol.packet;
  
 +import io.github.waterfallmc.travertine.protocol.MultiVersionPacketV17;
@@ -733,20 +722,24 @@ index d11a9ea9..07fc21b6 100644
 -import net.md_5.bungee.protocol.DefinedPacket;
 +import net.md_5.bungee.protocol.ProtocolConstants;
  
- @Data
+ /**
+  * Only registered for 1.8, used to track the player's potions for Forge 1.8.9.
+@@ -15,8 +16,7 @@ import net.md_5.bungee.protocol.DefinedPacket;
  @NoArgsConstructor
  @AllArgsConstructor
  @EqualsAndHashCode(callSuper = false)
--public class EntityEffect extends DefinedPacket {
+-public class EntityEffect extends DefinedPacket
+-{
 +public class EntityEffect extends MultiVersionPacketV17 {
  
      private int entityId;
      private int effectId;
-@@ -20,6 +21,14 @@ public class EntityEffect extends DefinedPacket {
-     private int duration;
+@@ -25,8 +25,15 @@ public class EntityEffect extends DefinedPacket
      private boolean hideParticles;
  
-+    @Override
+     @Override
+-    public void read(ByteBuf buf)
+-    {
 +    protected void v17Read(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion) {
 +        this.entityId = buf.readInt();
 +        this.effectId = buf.readUnsignedByte();
@@ -754,14 +747,17 @@ index d11a9ea9..07fc21b6 100644
 +        this.duration = buf.readShort();
 +    }
 +
-     @Override
-     public void read(ByteBuf buf) {
-         this.entityId = readVarInt(buf);
-@@ -29,6 +38,14 @@ public class EntityEffect extends DefinedPacket {
-         this.hideParticles = buf.readBoolean();
++    @Override
++    public void read(ByteBuf buf) {
+         this.entityId = readVarInt( buf );
+         this.effectId = buf.readUnsignedByte();
+         this.amplifier = buf.readUnsignedByte();
+@@ -35,8 +42,15 @@ public class EntityEffect extends DefinedPacket
      }
  
-+    @Override
+     @Override
+-    public void write(ByteBuf buf)
+-    {
 +    protected void v17Write(ByteBuf buf) {
 +        buf.writeInt(effectId);
 +        buf.writeByte(effectId);
@@ -769,14 +765,16 @@ index d11a9ea9..07fc21b6 100644
 +        buf.writeShort(duration);
 +    }
 +
-     @Override
-     public void write(ByteBuf buf) {
-         writeVarInt(this.entityId, buf);
++    @Override
++    public void write(ByteBuf buf) {
+         writeVarInt( this.entityId, buf );
+         buf.writeByte( this.effectId );
+         buf.writeByte( this.amplifier );
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/packet/EntityRemoveEffect.java b/protocol/src/main/java/net/md_5/bungee/protocol/packet/EntityRemoveEffect.java
-index 7ed2dc3a..9f8d56fc 100644
+index cc0e6f96..40168be7 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/packet/EntityRemoveEffect.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/packet/EntityRemoveEffect.java
-@@ -1,18 +1,18 @@
+@@ -1,12 +1,12 @@
  package net.md_5.bungee.protocol.packet;
  
 +import io.github.waterfallmc.travertine.protocol.MultiVersionPacketV17;
@@ -788,35 +786,37 @@ index 7ed2dc3a..9f8d56fc 100644
  import net.md_5.bungee.protocol.AbstractPacketHandler;
 -import net.md_5.bungee.protocol.DefinedPacket;
  
- @Data
+ /**
+  * Only registered for 1.8, used to clear the player's potions for Forge 1.8.9.
+@@ -15,8 +15,7 @@ import net.md_5.bungee.protocol.DefinedPacket;
  @NoArgsConstructor
  @AllArgsConstructor
  @EqualsAndHashCode(callSuper = false)
--public class EntityRemoveEffect extends DefinedPacket {
+-public class EntityRemoveEffect extends DefinedPacket
+-{
 +public class EntityRemoveEffect extends MultiVersionPacketV17 {
  
      private int entityId;
      private int effectId;
-@@ -23,9 +23,15 @@ public class EntityRemoveEffect extends DefinedPacket {
-         this.effectId = buf.readUnsignedByte();
+@@ -29,8 +28,13 @@ public class EntityRemoveEffect extends DefinedPacket
      }
  
-+    @Override
+     @Override
+-    public void write(ByteBuf buf)
+-    {
 +    protected void v17Read(ByteBuf buf) {
 +        this.entityId = buf.readInt();
 +        this.effectId = buf.readUnsignedByte();
 +    }
 +
-     @Override
-     public void write(ByteBuf buf) {
--        writeVarInt(this.entityId, buf);
-+        writeVarInt(entityId, buf);
-         buf.writeByte(effectId);
++    @Override
++    public void write(ByteBuf buf) {
+         writeVarInt( this.entityId, buf );
+         buf.writeByte( this.effectId );
      }
- 
-@@ -33,4 +39,10 @@ public class EntityRemoveEffect extends DefinedPacket {
-     public void handle(AbstractPacketHandler handler) throws Exception {
-         handler.handle(this);
+@@ -40,4 +44,10 @@ public class EntityRemoveEffect extends DefinedPacket
+     {
+         handler.handle( this );
      }
 +
 +    @Override
@@ -872,10 +872,10 @@ index b004bc41..0c2eb022 100644
      public void write(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/packet/LoginSuccess.java b/protocol/src/main/java/net/md_5/bungee/protocol/packet/LoginSuccess.java
-index a9d9e21a..22297467 100644
+index 594752ec..f9fd0e43 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/packet/LoginSuccess.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/packet/LoginSuccess.java
-@@ -26,6 +26,11 @@ public class LoginSuccess extends DefinedPacket
+@@ -27,6 +27,11 @@ public class LoginSuccess extends DefinedPacket
      @Override
      public void read(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
@@ -887,7 +887,7 @@ index a9d9e21a..22297467 100644
          if ( protocolVersion >= ProtocolConstants.MINECRAFT_1_16 )
          {
              uuid = readUUID( buf );
-@@ -52,6 +57,11 @@ public class LoginSuccess extends DefinedPacket
+@@ -58,6 +63,11 @@ public class LoginSuccess extends DefinedPacket
      @Override
      public void write(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
@@ -899,7 +899,7 @@ index a9d9e21a..22297467 100644
          if ( protocolVersion >= ProtocolConstants.MINECRAFT_1_16 )
          {
              writeUUID( uuid, buf );
-@@ -81,4 +91,14 @@ public class LoginSuccess extends DefinedPacket
+@@ -91,4 +101,14 @@ public class LoginSuccess extends DefinedPacket
      {
          handler.handle( this );
      }
@@ -971,7 +971,7 @@ index 26d4d10e..28bde99c 100644
      public void write(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/packet/PluginMessage.java b/protocol/src/main/java/net/md_5/bungee/protocol/packet/PluginMessage.java
-index ad1704dd..00af78ba 100644
+index 1a7d8512..f62345ec 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/packet/PluginMessage.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/packet/PluginMessage.java
 @@ -2,6 +2,8 @@ package net.md_5.bungee.protocol.packet;
@@ -981,9 +981,9 @@ index ad1704dd..00af78ba 100644
 +import io.github.waterfallmc.travertine.protocol.MultiVersionPacketV17;
 +import io.netty.buffer.ByteBufUtil;
  import io.netty.buffer.ByteBuf;
- import io.netty.buffer.ByteBufUtil; // Waterfall
  import java.io.ByteArrayInputStream;
-@@ -20,7 +22,7 @@ import net.md_5.bungee.protocol.ProtocolConstants;
+ import java.io.DataInput;
+@@ -19,7 +21,7 @@ import net.md_5.bungee.protocol.ProtocolConstants;
  @NoArgsConstructor
  @AllArgsConstructor
  @EqualsAndHashCode(callSuper = false)
@@ -992,7 +992,7 @@ index ad1704dd..00af78ba 100644
  {
  
      public static final String BUNGEE_CHANNEL_LEGACY = "BungeeCord";
-@@ -74,6 +76,15 @@ public class PluginMessage extends DefinedPacket
+@@ -58,6 +60,15 @@ public class PluginMessage extends DefinedPacket
       */
      private boolean allowExtendedPacket = false;
  
@@ -1008,7 +1008,7 @@ index ad1704dd..00af78ba 100644
      @Override
      public void read(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
-@@ -84,6 +95,15 @@ public class PluginMessage extends DefinedPacket
+@@ -68,6 +79,15 @@ public class PluginMessage extends DefinedPacket
          buf.readBytes( data );
      }
  
@@ -1274,19 +1274,19 @@ index 2d94c1e2..bd86b832 100644
      public void write(ByteBuf buf, ProtocolConstants.Direction direction, int protocolVersion)
      {
 diff --git a/proxy/src/main/java/net/md_5/bungee/BungeeTitle.java b/proxy/src/main/java/net/md_5/bungee/BungeeTitle.java
-index e75fcaa4..8c2a46f3 100644
+index e75fcaa4..df2da029 100644
 --- a/proxy/src/main/java/net/md_5/bungee/BungeeTitle.java
 +++ b/proxy/src/main/java/net/md_5/bungee/BungeeTitle.java
 @@ -167,6 +167,7 @@ public class BungeeTitle implements Title
      @Override
      public Title send(ProxiedPlayer player)
      {
-+        if ( ProtocolConstants.isBeforeOrEq( player.getPendingConnection().getVersion(), ProtocolConstants.MINECRAFT_1_7_6 ) ) return this;
++        if ( player.getPendingConnection().getVersion() <= ProtocolConstants.MINECRAFT_1_7_6 ) return this;
          sendPacket( player, clear );
          sendPacket( player, reset );
          sendPacket( player, times );
 diff --git a/proxy/src/main/java/net/md_5/bungee/PlayerInfoSerializer.java b/proxy/src/main/java/net/md_5/bungee/PlayerInfoSerializer.java
-index 491cf1a1..299a216c 100644
+index 491cf1a1..e8d30efe 100644
 --- a/proxy/src/main/java/net/md_5/bungee/PlayerInfoSerializer.java
 +++ b/proxy/src/main/java/net/md_5/bungee/PlayerInfoSerializer.java
 @@ -10,17 +10,32 @@ import com.google.gson.JsonSerializer;
@@ -1319,7 +1319,7 @@ index 491cf1a1..299a216c 100644
          ServerPing.PlayerInfo info = new ServerPing.PlayerInfo( js.get( "name" ).getAsString(), (UUID) null );
          String id = js.get( "id" ).getAsString();
 -        if ( !id.contains( "-" ) )
-+        if ( ProtocolConstants.isBeforeOrEq( protocol, ProtocolConstants.MINECRAFT_1_7_2 ) || !id.contains( "-" ) ) // Travertine
++        if ( protocol <= ProtocolConstants.MINECRAFT_1_7_2 || !id.contains( "-" ) ) // Travertine
          {
              info.setId( id );
          } else
@@ -1329,7 +1329,7 @@ index 491cf1a1..299a216c 100644
          out.addProperty( "name", src.getName() );
 -        out.addProperty( "id", src.getUniqueId().toString() );
 +        // Travertine start
-+        if ( ProtocolConstants.isBeforeOrEq( protocol, ProtocolConstants.MINECRAFT_1_7_2 ) )
++        if ( protocol <= ProtocolConstants.MINECRAFT_1_7_2 )
 +        {
 +            out.addProperty( "id", src.getId() );
 +        } else
@@ -1341,7 +1341,7 @@ index 491cf1a1..299a216c 100644
      }
  }
 diff --git a/proxy/src/main/java/net/md_5/bungee/ServerConnector.java b/proxy/src/main/java/net/md_5/bungee/ServerConnector.java
-index dab161a6..27f5e619 100644
+index 9193de77..03786757 100644
 --- a/proxy/src/main/java/net/md_5/bungee/ServerConnector.java
 +++ b/proxy/src/main/java/net/md_5/bungee/ServerConnector.java
 @@ -8,6 +8,7 @@ import java.net.InetSocketAddress;
@@ -1352,7 +1352,7 @@ index dab161a6..27f5e619 100644
  import java.util.Queue;
  import java.util.Set;
  import java.util.UUID;
-@@ -322,10 +323,19 @@ public class ServerConnector extends PacketHandler
+@@ -375,10 +376,19 @@ public class ServerConnector extends PacketHandler
              {
                  user.unsafe().sendPacket( BungeeCord.getInstance().registerChannels( user.getPendingConnection().getVersion() ) );
  
@@ -1363,7 +1363,7 @@ index dab161a6..27f5e619 100644
 +                // Travertine start
 +                String brandString = bungee.getName() + " (" + bungee.getVersion() + ")";
 +
-+                if ( ProtocolConstants.isBeforeOrEq( user.getPendingConnection().getVersion(), ProtocolConstants.MINECRAFT_1_7_6 ) )
++                if ( user.getPendingConnection().getVersion() <= ProtocolConstants.MINECRAFT_1_7_6 )
 +                {
 +                    user.unsafe().sendPacket( new PluginMessage( "MC|Brand", brandString.getBytes( StandardCharsets.UTF_8 ), handshakeHandler != null && handshakeHandler.isServerForge() ) );
 +                } else
@@ -1376,7 +1376,7 @@ index dab161a6..27f5e619 100644
              }
  
              user.setDimension( login.getDimension() );
-@@ -341,7 +351,7 @@ public class ServerConnector extends PacketHandler
+@@ -394,7 +404,7 @@ public class ServerConnector extends PacketHandler
                  user.unsafe().sendPacket( new ScoreboardObjective(
                          objective.getName(),
                          ( user.getPendingConnection().getVersion() >= ProtocolConstants.MINECRAFT_1_13 ) ? Either.right( user.getChatSerializer().deserialize( objective.getValue() ) ) : Either.left( objective.getValue() ),
@@ -1385,7 +1385,7 @@ index dab161a6..27f5e619 100644
                          (byte) 1, null )
                  );
              }
-@@ -548,6 +558,14 @@ public class ServerConnector extends PacketHandler
+@@ -609,6 +619,14 @@ public class ServerConnector extends PacketHandler
              {
                  this.handshakeHandler.handle( pluginMessage );
  
@@ -1401,10 +1401,10 @@ index dab161a6..27f5e619 100644
                  throw CancelSendSignal.INSTANCE;
              }
 diff --git a/proxy/src/main/java/net/md_5/bungee/UserConnection.java b/proxy/src/main/java/net/md_5/bungee/UserConnection.java
-index dbd50a8a..b917c6ec 100644
+index f4e76288..92629e45 100644
 --- a/proxy/src/main/java/net/md_5/bungee/UserConnection.java
 +++ b/proxy/src/main/java/net/md_5/bungee/UserConnection.java
-@@ -270,6 +270,7 @@ public final class UserConnection implements ProxiedPlayer
+@@ -269,6 +269,7 @@ public final class UserConnection implements ProxiedPlayer
      public void setDisplayName(String name)
      {
          Preconditions.checkNotNull( name, "displayName" );
@@ -1412,7 +1412,7 @@ index dbd50a8a..b917c6ec 100644
          displayName = name;
      }
  
-@@ -574,7 +575,7 @@ public final class UserConnection implements ProxiedPlayer
+@@ -572,7 +573,7 @@ public final class UserConnection implements ProxiedPlayer
          // transform score components
          message = ChatComponentTransformer.getInstance().transform( this, true, message );
  
@@ -1421,24 +1421,24 @@ index dbd50a8a..b917c6ec 100644
          {
              // Versions older than 1.11 cannot send the Action bar with the new JSON formattings
              // Fix by converting to a legacy message, see https://bugs.mojang.com/browse/MC-119145
-@@ -787,6 +788,7 @@ public final class UserConnection implements ProxiedPlayer
+@@ -785,6 +786,7 @@ public final class UserConnection implements ProxiedPlayer
      @Override
      public void setTabHeader(BaseComponent header, BaseComponent footer)
      {
-+        if ( ProtocolConstants.isBeforeOrEq( pendingConnection.getVersion(), ProtocolConstants.MINECRAFT_1_7_6 ) ) return; // Travertine
++        if ( pendingConnection.getVersion() <= ProtocolConstants.MINECRAFT_1_7_6 ) return; // Travertine
          header = ChatComponentTransformer.getInstance().transform( this, true, header );
          footer = ChatComponentTransformer.getInstance().transform( this, true, footer );
  
-@@ -827,6 +829,7 @@ public final class UserConnection implements ProxiedPlayer
+@@ -825,6 +827,7 @@ public final class UserConnection implements ProxiedPlayer
  
      public void setCompressionThreshold(int compressionThreshold)
      {
-+        if ( ProtocolConstants.isBeforeOrEq( pendingConnection.getVersion(), ProtocolConstants.MINECRAFT_1_7_6 ) ) return; // Travertine
++        if ( pendingConnection.getVersion() <= ProtocolConstants.MINECRAFT_1_7_6 ) return; // Travertine
          if ( !ch.isClosing() && this.compressionThreshold == -1 && compressionThreshold >= 0 )
          {
              this.compressionThreshold = compressionThreshold;
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index 79dd4563..7964c114 100644
+index 1b10b118..c3790ce4 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 @@ -18,6 +18,7 @@ import io.netty.buffer.Unpooled;
@@ -1449,7 +1449,7 @@ index 79dd4563..7964c114 100644
  import java.util.ArrayList;
  import java.util.List;
  import java.util.Locale;
-@@ -214,7 +215,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -208,7 +209,7 @@ public class DownstreamBridge extends PacketHandler
          switch ( objective.getAction() )
          {
              case 0:
@@ -1458,7 +1458,7 @@ index 79dd4563..7964c114 100644
                  break;
              case 1:
                  serverScoreboard.removeObjective( objective.getName() );
-@@ -224,7 +225,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -218,7 +219,7 @@ public class DownstreamBridge extends PacketHandler
                  if ( oldObjective != null )
                  {
                      oldObjective.setValue( ( objective.getValue().isLeft() ) ? objective.getValue().getLeft() : con.getChatSerializer().toString( objective.getValue().getRight() ) );
@@ -1467,7 +1467,7 @@ index 79dd4563..7964c114 100644
                  }
                  break;
              default:
-@@ -302,7 +303,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -296,7 +297,7 @@ public class DownstreamBridge extends PacketHandler
                  t.setSuffix( team.getSuffix().getLeftOrCompute( (component) -> con.getChatSerializer().toString( component ) ) );
                  t.setFriendlyFire( team.getFriendlyFire() );
                  t.setNameTagVisibility( team.getNameTagVisibility().isLeft() ? team.getNameTagVisibility().getLeft() : team.getNameTagVisibility().getRight().getKey() );
@@ -1476,7 +1476,7 @@ index 79dd4563..7964c114 100644
                  if ( team.getCollisionRule() != null )
                  {
                      t.setCollisionRule( team.getCollisionRule().isLeft() ? team.getCollisionRule().getLeft() : team.getCollisionRule().getRight().getKey() );
-@@ -337,16 +338,28 @@ public class DownstreamBridge extends PacketHandler
+@@ -332,16 +333,28 @@ public class DownstreamBridge extends PacketHandler
  
          if ( pluginMessage.getTag().equals( con.getPendingConnection().getVersion() >= ProtocolConstants.MINECRAFT_1_13 ? "minecraft:brand" : "MC|Brand" ) )
          {
@@ -1491,7 +1491,7 @@ index 79dd4563..7964c114 100644
 -            pluginMessage.setData( DefinedPacket.toArray( brand ) );
 -            brand.release();
 +            // Travertine start
-+            if ( ProtocolConstants.isAfterOrEq( con.getPendingConnection().getVersion(), ProtocolConstants.MINECRAFT_1_8 ) )
++            if ( con.getPendingConnection().getVersion() >= ProtocolConstants.MINECRAFT_1_8 )
 +            {
 +                try
 +                {
@@ -1500,7 +1500,7 @@ index 79dd4563..7964c114 100644
 +                    brand.release();
 +                    brand = ByteBufAllocator.DEFAULT.heapBuffer();
 +                    DefinedPacket.writeString(bungee.getName() + " <- " + serverBrand, brand ); // Waterfall
-+                    pluginMessage.setData(brand);
++                    pluginMessage.setData( io.netty.buffer.ByteBufUtil.getBytes( brand ) );
 +                    brand.release();
 +                } catch (Exception ProtocolHacksSuck)
 +                {
@@ -1516,7 +1516,7 @@ index 79dd4563..7964c114 100644
              con.unsafe().sendPacket( pluginMessage );
              throw CancelSendSignal.INSTANCE;
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-index 9d29bf32..4be3993a 100644
+index 4c7fb6bc..f791a290 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 @@ -3,6 +3,8 @@ package net.md_5.bungee.connection;
@@ -1528,7 +1528,7 @@ index 9d29bf32..4be3993a 100644
  import java.math.BigInteger;
  import java.net.InetSocketAddress;
  import java.net.SocketAddress;
-@@ -329,9 +331,25 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -318,9 +320,25 @@ public class InitialHandler extends PacketHandler implements PendingConnection
                      @Override
                      public void done(ProxyPingEvent pingResult, Throwable error)
                      {
@@ -1537,7 +1537,7 @@ index 9d29bf32..4be3993a 100644
 +                        Gson gson = handshake.getProtocolVersion() == ProtocolConstants.MINECRAFT_1_7_2 ? PingHandler.gsonLegacy : PingHandler.gson; // Travertine
                          thisState = State.PING;
 +                        // Travertine start
-+                        if ( ProtocolConstants.isBeforeOrEq( handshake.getProtocolVersion() , ProtocolConstants.MINECRAFT_1_8 ) )
++                        if ( handshake.getProtocolVersion() <= ProtocolConstants.MINECRAFT_1_8 )
 +                        {
 +                            // Minecraft < 1.9 doesn't send string server descriptions as chat components. Older 1.7
 +                            // clients even crash when encountering a chat component instead of a string. To be on the
@@ -1556,12 +1556,12 @@ index 9d29bf32..4be3993a 100644
                      }
                  };
  
-@@ -878,7 +896,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -913,7 +931,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
          } else if ( input.getTag().equals( "MC|Brand" ) || input.getTag().equals( "minecraft:brand" ) )
          {
              brandMessage = input;
 -            clientBrand = DefinedPacket.readString( Unpooled.wrappedBuffer( input.getData() ) );
-+            clientBrand = ProtocolConstants.isAfterOrEq( getVersion(), ProtocolConstants.MINECRAFT_1_8 ) ? DefinedPacket.readString( Unpooled.wrappedBuffer( input.getData() ) ) : new String( input.getData(), StandardCharsets.UTF_8 ); // Zartema
++            clientBrand = getVersion() >= ProtocolConstants.MINECRAFT_1_8 ? DefinedPacket.readString( Unpooled.wrappedBuffer( input.getData() ) ) : new String( input.getData(), StandardCharsets.UTF_8 ); // Zartema
          }
      }
  
@@ -1598,7 +1598,7 @@ index 0004d990..2763f26f 100644
          ( (BungeeServerInfo) target ).cachePing( serverPing );
          callback.done( serverPing, null );
 diff --git a/proxy/src/main/java/net/md_5/bungee/entitymap/EntityMap.java b/proxy/src/main/java/net/md_5/bungee/entitymap/EntityMap.java
-index 01a60130..d65bb8ad 100644
+index e70ba2cc..f54f554d 100644
 --- a/proxy/src/main/java/net/md_5/bungee/entitymap/EntityMap.java
 +++ b/proxy/src/main/java/net/md_5/bungee/entitymap/EntityMap.java
 @@ -34,6 +34,10 @@ public abstract class EntityMap
@@ -1788,7 +1788,7 @@ index 00000000..b21518cd
 +}
 +// Travertine end
 diff --git a/proxy/src/main/java/net/md_5/bungee/forge/ForgeClientHandler.java b/proxy/src/main/java/net/md_5/bungee/forge/ForgeClientHandler.java
-index 087cb4b0..f6cc957c 100644
+index b35af44b..be71474f 100644
 --- a/proxy/src/main/java/net/md_5/bungee/forge/ForgeClientHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/forge/ForgeClientHandler.java
 @@ -8,6 +8,7 @@ import lombok.Getter;
@@ -1797,9 +1797,9 @@ index 087cb4b0..f6cc957c 100644
  import lombok.Setter;
 +import net.md_5.bungee.BungeeCord;
  import net.md_5.bungee.UserConnection;
- import net.md_5.bungee.protocol.ProtocolConstants;
- import net.md_5.bungee.protocol.packet.EntityRemoveEffect;
-@@ -23,6 +24,12 @@ public class ForgeClientHandler
+ import net.md_5.bungee.protocol.packet.PluginMessage;
+ 
+@@ -21,6 +22,12 @@ public class ForgeClientHandler
      @NonNull
      private final UserConnection con;
  
@@ -1836,7 +1836,7 @@ index 087cb4b0..f6cc957c 100644
 +
  }
 diff --git a/proxy/src/main/java/net/md_5/bungee/forge/ForgeClientHandshakeState.java b/proxy/src/main/java/net/md_5/bungee/forge/ForgeClientHandshakeState.java
-index 5e02f8c8..e3c1b9b9 100644
+index 5e02f8c8..828c8f77 100644
 --- a/proxy/src/main/java/net/md_5/bungee/forge/ForgeClientHandshakeState.java
 +++ b/proxy/src/main/java/net/md_5/bungee/forge/ForgeClientHandshakeState.java
 @@ -3,6 +3,7 @@ package net.md_5.bungee.forge;
@@ -1853,7 +1853,7 @@ index 5e02f8c8..e3c1b9b9 100644
                      con.getForgeClientHandler().setClientModList( clientModList );
 +                    // Travertine start
 +                    // If the user is below 1.8, we need to check the version of FML - it's not always an OK version.
-+                    if ( ProtocolConstants.isBeforeOrEq( con.getPendingConnection().getVersion(), ProtocolConstants.MINECRAFT_1_7_6 ) )
++                    if ( con.getPendingConnection().getVersion() <= ProtocolConstants.MINECRAFT_1_7_6 )
 +                    {
 +                        // Get the version from the mod list.
 +                        int buildNumber = ForgeUtils.getFmlBuildNumber( clientModList );
@@ -1871,7 +1871,7 @@ index 5e02f8c8..e3c1b9b9 100644
  
                  return WAITINGSERVERDATA;
 diff --git a/proxy/src/main/java/net/md_5/bungee/tab/ServerUnique.java b/proxy/src/main/java/net/md_5/bungee/tab/ServerUnique.java
-index 29ae9e46..af761a03 100644
+index 29ae9e46..6ff388d5 100644
 --- a/proxy/src/main/java/net/md_5/bungee/tab/ServerUnique.java
 +++ b/proxy/src/main/java/net/md_5/bungee/tab/ServerUnique.java
 @@ -13,6 +13,7 @@ public class ServerUnique extends TabList
@@ -1936,7 +1936,7 @@ index 29ae9e46..af761a03 100644
              packet.setItems( items );
 -            player.unsafe().sendPacket( packet );
 +            // Travertine start
-+            if ( ProtocolConstants.isAfterOrEq( player.getPendingConnection().getVersion(), ProtocolConstants.MINECRAFT_1_8 ) )
++            if ( player.getPendingConnection().getVersion() >= ProtocolConstants.MINECRAFT_1_8 )
 +            {
 +                player.unsafe().sendPacket( packet );
 +            } else

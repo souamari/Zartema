@@ -1,14 +1,14 @@
-From edbf0dcb7c588d0e01890a150888adaef1327d63 Mon Sep 17 00:00:00 2001
+From 07fe2e3f131add3b3a9eb2265ec3fade3c54a284 Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Wed, 2 Apr 2025 23:51:15 -0300
 Subject: [PATCH] Prefer using DefaultThreadFactory.
 
 
 diff --git a/proxy/src/main/java/net/md_5/bungee/BungeeCord.java b/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
-index 556fc4ba..f19b13be 100644
+index f0d79bbe..74522ff4 100644
 --- a/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
 +++ b/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
-@@ -283,8 +283,8 @@ public class BungeeCord extends ProxyServer
+@@ -275,8 +275,8 @@ public class BungeeCord extends ProxyServer
              System.setProperty( "io.netty.allocator.type", "pooled" );
          }
  

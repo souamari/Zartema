@@ -1,4 +1,4 @@
-From 5debefd60952e70e20d45e4975f361c26642c6f4 Mon Sep 17 00:00:00 2001
+From bc1e440d1bcfbf01cbdf25a3aec01d3f4276c61e Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Tue, 15 Apr 2025 17:51:30 -0300
 Subject: [PATCH] Fix disable tab list rewrite config not fully disabling
@@ -6,10 +6,10 @@ Subject: [PATCH] Fix disable tab list rewrite config not fully disabling
 
 
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index b8953dd9..4bdc0578 100644
+index 9ca59c43..bf33d35f 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -203,15 +203,27 @@ public class DownstreamBridge extends PacketHandler
+@@ -197,15 +197,27 @@ public class DownstreamBridge extends PacketHandler
      @Override
      public void handle(PlayerListItemRemove playerList) throws Exception
      {

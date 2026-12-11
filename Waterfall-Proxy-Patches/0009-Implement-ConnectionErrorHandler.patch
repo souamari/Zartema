@@ -1,4 +1,4 @@
-From 0a0ff6abcaf11bcf26173b92b7db56df6baf6528 Mon Sep 17 00:00:00 2001
+From 7df2acc087571228173d095e37c13240d46c8959 Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Mon, 26 Sep 2022 05:04:29 -0300
 Subject: [PATCH] Implement ConnectionErrorHandler.
@@ -33,10 +33,10 @@ index 00000000..0ff8a284
 +
 +}
 diff --git a/proxy/src/main/java/net/md_5/bungee/BungeeCord.java b/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
-index 1a534ff7..556fc4ba 100644
+index 28fc717e..f0d79bbe 100644
 --- a/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
 +++ b/proxy/src/main/java/net/md_5/bungee/BungeeCord.java
-@@ -153,6 +153,9 @@ public class BungeeCord extends ProxyServer
+@@ -152,6 +152,9 @@ public class BungeeCord extends ProxyServer
      @Getter
      private ConnectionThrottle connectionThrottle;
      private final ModuleManager moduleManager = new ModuleManager();
@@ -47,10 +47,10 @@ index 1a534ff7..556fc4ba 100644
      {
          // TODO: Proper fallback when we interface the manager
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-index 576f176f..174098a7 100644
+index 6fb13b4a..e01d919c 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-@@ -199,6 +199,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -204,6 +204,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
      {
          if ( packet.packet == null )
          {

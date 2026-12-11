@@ -1,4 +1,4 @@
-From f4b8212117ca27e7411f7fe560410d902607a4fb Mon Sep 17 00:00:00 2001
+From c15429f4f8cd374af5c2060ec23be007345775f6 Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Wed, 9 Apr 2025 03:43:10 -0300
 Subject: [PATCH] Implement PlayerKeepAliveReceiveEvent.
@@ -38,10 +38,10 @@ index 00000000..1a9971fd
 +
 +}
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/UpstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/UpstreamBridge.java
-index 06c4599e..bbc98ffd 100644
+index 366d17a4..1f624191 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/UpstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/UpstreamBridge.java
-@@ -140,6 +140,7 @@ public class UpstreamBridge extends PacketHandler
+@@ -139,6 +139,7 @@ public class UpstreamBridge extends PacketHandler
              int newPing = (int) ( System.currentTimeMillis() - keepAliveData.getTime() );
              con.getTabListHandler().onPingChange( newPing );
              con.setPing( newPing );

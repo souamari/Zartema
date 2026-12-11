@@ -1,11 +1,11 @@
-From 56765a57fd4275676b0765c805eacacf07531507 Mon Sep 17 00:00:00 2001
+From 8d1fc19ec7613f51deb61dd55734d1d3aab8db14 Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Sat, 13 Oct 2018 00:27:11 -0300
 Subject: [PATCH] POM renaming
 
 
 diff --git a/api/pom.xml b/api/pom.xml
-index 4030c6c8..dfa1ecfb 100644
+index 1e9c0a54..c7e9f70f 100644
 --- a/api/pom.xml
 +++ b/api/pom.xml
 @@ -4,48 +4,48 @@
@@ -84,10 +84,10 @@ index 4030c6c8..dfa1ecfb 100644
              <!-- not part of the API proper -->
              <scope>provided</scope>
 diff --git a/bootstrap/pom.xml b/bootstrap/pom.xml
-index d037f343..bcf345f1 100644
+index ce60efda..93298aa5 100644
 --- a/bootstrap/pom.xml
 +++ b/bootstrap/pom.xml
-@@ -4,23 +4,21 @@
+@@ -4,72 +4,70 @@
      <modelVersion>4.0.0</modelVersion>
  
      <parent>
@@ -107,17 +107,15 @@ index d037f343..bcf345f1 100644
      <packaging>jar</packaging>
  
 -    <name>Waterfall-Bootstrap</name>
--    <description>Java 1.6 loader for Waterfall</description>
+-    <description>Java loader for Waterfall</description>
 +    <name>Zartema-Bootstrap</name>
-+    <description>Java 1.6 loader for Zartema</description>
++    <description>Java loader for Zartema</description>
  
      <properties>
 -        <skipPublishing>true</skipPublishing>
 -        <maven.deploy.skip>true</maven.deploy.skip>
          <maven.javadoc.skip>true</maven.javadoc.skip>
-         <maven.compiler.release>11</maven.compiler.release>
-         <maven.build.timestamp.format>yyyyMMdd</maven.build.timestamp.format>
-@@ -28,15 +26,15 @@
+     </properties>
  
      <dependencies>
          <dependency>
@@ -128,16 +126,91 @@ index d037f343..bcf345f1 100644
              <version>${project.version}</version>
              <scope>compile</scope>
          </dependency>
-     </dependencies>
- 
-     <build>
--        <finalName>Waterfall</finalName>
-+        <finalName>Zartema</finalName>
-         <plugins>
-             <plugin>
-                 <groupId>org.apache.maven.plugins</groupId>
+         <dependency>
+-            <groupId>io.github.waterfallmc</groupId>
+-            <artifactId>waterfall-module-cmd-alert</artifactId>
++            <groupId>io.github.souamari</groupId>
++            <artifactId>zartema-module-cmd-alert</artifactId>
+             <version>${project.version}</version>
+             <scope>compile</scope>
+         </dependency>
+         <dependency>
+-            <groupId>io.github.waterfallmc</groupId>
+-            <artifactId>waterfall-module-cmd-find</artifactId>
++            <groupId>io.github.souamari</groupId>
++            <artifactId>zartema-module-cmd-find</artifactId>
+             <version>${project.version}</version>
+             <scope>compile</scope>
+         </dependency>
+         <dependency>
+-            <groupId>io.github.waterfallmc</groupId>
+-            <artifactId>waterfall-module-cmd-kick</artifactId>
++            <groupId>io.github.souamari</groupId>
++            <artifactId>zartema-module-cmd-kick</artifactId>
+             <version>${project.version}</version>
+             <scope>compile</scope>
+         </dependency>
+         <dependency>
+-            <groupId>io.github.waterfallmc</groupId>
+-            <artifactId>waterfall-module-cmd-list</artifactId>
++            <groupId>io.github.souamari</groupId>
++            <artifactId>zartema-module-cmd-list</artifactId>
+             <version>${project.version}</version>
+             <scope>compile</scope>
+         </dependency>
+         <dependency>
+-            <groupId>io.github.waterfallmc</groupId>
+-            <artifactId>waterfall-module-cmd-send</artifactId>
++            <groupId>io.github.souamari</groupId>
++            <artifactId>zartema-module-cmd-send</artifactId>
+             <version>${project.version}</version>
+             <scope>compile</scope>
+         </dependency>
+         <dependency>
+-            <groupId>io.github.waterfallmc</groupId>
+-            <artifactId>waterfall-module-cmd-server</artifactId>
++            <groupId>io.github.souamari</groupId>
++            <artifactId>zartema-module-cmd-server</artifactId>
+             <version>${project.version}</version>
+             <scope>compile</scope>
+         </dependency>
+         <dependency>
+-            <groupId>io.github.waterfallmc</groupId>
+-            <artifactId>waterfall-module-reconnect-yaml</artifactId>
++            <groupId>io.github.souamari</groupId>
++            <artifactId>zartema-module-reconnect-yaml</artifactId>
+             <version>${project.version}</version>
+             <scope>compile</scope>
+         </dependency>
+@@ -120,11 +118,11 @@
+                                     <Enable-Native-Access>ALL-UNNAMED</Enable-Native-Access>
+                                 </manifestEntries>
+                             </archive>
+-                            <attach>false</attach>
++                            <attach>true</attach>
+                             <descriptors>
+                                 <descriptor>${project.basedir}/src/assembly/bootstrap.xml</descriptor>
+                             </descriptors>
+-                            <finalName>Waterfall</finalName>
++                            <finalName>Zartema</finalName>
+                             <appendAssemblyId>false</appendAssemblyId>
+                         </configuration>
+                     </execution>
+diff --git a/bootstrap/src/main/java/net/md_5/bungee/Bootstrap.java b/bootstrap/src/main/java/net/md_5/bungee/Bootstrap.java
+index f43c5a89..5378b7e5 100644
+--- a/bootstrap/src/main/java/net/md_5/bungee/Bootstrap.java
++++ b/bootstrap/src/main/java/net/md_5/bungee/Bootstrap.java
+@@ -91,7 +91,7 @@ public class Bootstrap
+         for ( String line : resource2Lines( type + ".list" ) )
+         {
+             HashEntry hashEntry = HashEntry.fromString( line );
+-            if ( hashEntry.file.startsWith( "waterfall-module-" ) )
++            if ( hashEntry.file.startsWith( "zartema-module-" ) )
+             {
+                 continue;
+             }
 diff --git a/chat/pom.xml b/chat/pom.xml
-index 5e6c2025..31758f6c 100644
+index 3d3be1c4..5d27bff2 100644
 --- a/chat/pom.xml
 +++ b/chat/pom.xml
 @@ -4,19 +4,19 @@
@@ -167,7 +240,7 @@ index 5e6c2025..31758f6c 100644
      <dependencies>
          <dependency>
 diff --git a/config/pom.xml b/config/pom.xml
-index effe58d5..c1afb3be 100644
+index 5b2e859d..27ef2930 100644
 --- a/config/pom.xml
 +++ b/config/pom.xml
 @@ -4,19 +4,19 @@
@@ -266,7 +339,7 @@ index f15f7406..575eac7e 100644
 +    <description>Generic java event dispatching API intended for use with Zartema.</description>
  </project>
 diff --git a/log/pom.xml b/log/pom.xml
-index 73bb2ea5..262b1a1a 100644
+index 9a01d3b0..e5a97a02 100644
 --- a/log/pom.xml
 +++ b/log/pom.xml
 @@ -4,19 +4,19 @@
@@ -337,7 +410,7 @@ index c4692781..0a9eb524 100644
      <dependencies>
          <!-- Log4j -->
 diff --git a/maven-resolver/pom.xml b/maven-resolver/pom.xml
-index c33746f1..f558db4f 100644
+index d6ef41af..f96712eb 100644
 --- a/maven-resolver/pom.xml
 +++ b/maven-resolver/pom.xml
 @@ -4,14 +4,14 @@
@@ -498,7 +571,7 @@ index 7aeabfef..a10cc9b7 100644
      <packaging>jar</packaging>
  
 diff --git a/module/pom.xml b/module/pom.xml
-index 279ef27a..8fdaae1a 100644
+index 5c0fda9a..c3535431 100644
 --- a/module/pom.xml
 +++ b/module/pom.xml
 @@ -4,19 +4,19 @@
@@ -631,7 +704,7 @@ index be74fd49..b5d6d322 100644
          <license>
              <name>BSD-3-Clause</name>
 diff --git a/pom.xml b/pom.xml
-index 5edd72e5..d9d16a78 100644
+index e1ffc465..3b8415cd 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -3,25 +3,14 @@
@@ -772,7 +845,7 @@ index f8d3a4dc..94cd0aeb 100644
              <scope>compile</scope>
          </dependency>
 diff --git a/proxy/pom.xml b/proxy/pom.xml
-index 81e42070..2940be5f 100644
+index 8051083a..ba9cdc6a 100644
 --- a/proxy/pom.xml
 +++ b/proxy/pom.xml
 @@ -4,23 +4,21 @@
@@ -804,7 +877,7 @@ index 81e42070..2940be5f 100644
          <maven.javadoc.skip>true</maven.javadoc.skip>
      </properties>
  
-@@ -78,32 +76,32 @@
+@@ -78,39 +76,39 @@
              <scope>compile</scope>
          </dependency>
          <dependency>
@@ -847,6 +920,15 @@ index 81e42070..2940be5f 100644
              <version>${project.version}</version>
              <scope>compile</scope>
          </dependency>
+         <!-- // Waterfall - We already bundle an slf4j impl
+         <dependency>
+-            <groupId>io.github.waterfallmc</groupId>
+-            <artifactId>waterfall-slf4j</artifactId>
++            <groupId>io.github.souamari</groupId>
++            <artifactId>zartema-slf4j</artifactId>
+             <version>${project.version}</version>
+             <scope>compile</scope>
+         </dependency> // Waterfall - We already bundle an slf4j impl -->
 @@ -128,8 +126,8 @@
          </dependency>
          <!-- add back in as not exposed by the API -->
@@ -900,7 +982,7 @@ index 7f2bc955..67277086 100644
              <scope>compile</scope>
          </dependency>
 diff --git a/serializer/pom.xml b/serializer/pom.xml
-index 58048e8c..c54ae3da 100644
+index d15938de..b2c3dc91 100644
 --- a/serializer/pom.xml
 +++ b/serializer/pom.xml
 @@ -4,19 +4,19 @@
@@ -946,10 +1028,32 @@ index 58048e8c..c54ae3da 100644
              <scope>compile</scope>
          </dependency>
 diff --git a/slf4j/pom.xml b/slf4j/pom.xml
-index 30efeb47..3307a306 100644
+index 2d284b33..4d76d12a 100644
 --- a/slf4j/pom.xml
 +++ b/slf4j/pom.xml
-@@ -20,8 +20,6 @@
+@@ -4,24 +4,22 @@
+     <modelVersion>4.0.0</modelVersion>
+ 
+     <parent>
+-        <groupId>io.github.waterfallmc</groupId>
+-        <artifactId>waterfall-parent</artifactId>
++        <groupId>io.github.souamari</groupId>
++        <artifactId>zartema-parent</artifactId>
+         <version>26.1-R0.1-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+-    <groupId>io.github.waterfallmc</groupId>
+-    <artifactId>waterfall-slf4j</artifactId>
++    <groupId>io.github.souamari</groupId>
++    <artifactId>zartema-slf4j</artifactId>
+     <version>26.1-R0.1-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+-    <name>Waterfall-SLF4J</name>
+-    <description>Wrapper over SLF4J for Waterfall purposes.</description>
++    <name>Zartema-SLF4J</name>
++    <description>Wrapper over SLF4J for Zartema purposes.</description>
  
      <properties>
          <checkstyle.skip>true</checkstyle.skip>
