@@ -1,4 +1,4 @@
-From b8b54bfbad1f69c546a44966b4ed6da4ded7b28e Mon Sep 17 00:00:00 2001
+From 143abcd3d3b5579f4b836fc55758aa57c37136eb Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Tue, 25 Mar 2025 01:59:13 -0300
 Subject: [PATCH] Flush less, write more
@@ -55,10 +55,10 @@ index 1d902972..62525d3e 100644
  
      public boolean init()
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index ae2a3ec8..7d2e5f78 100644
+index c867a7a0..41bd71d5 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -95,6 +95,8 @@ public class DownstreamBridge extends PacketHandler
+@@ -98,6 +98,8 @@ public class DownstreamBridge extends PacketHandler
      private final ServerConnection server;
      private boolean receivedLogin;
  
@@ -67,7 +67,7 @@ index ae2a3ec8..7d2e5f78 100644
      @Override
      public void exception(Throwable t) throws Exception
      {
-@@ -165,7 +167,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -168,7 +170,7 @@ public class DownstreamBridge extends PacketHandler
          {
              rewrite.rewriteClientbound( packet.buf, con.getServerEntityId(), con.getClientEntityId(), con.getPendingConnection().getVersion() );
          }
@@ -76,7 +76,7 @@ index ae2a3ec8..7d2e5f78 100644
      }
  
      @Override
-@@ -360,7 +362,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -363,7 +365,7 @@ public class DownstreamBridge extends PacketHandler
              }
              // Travertine end
              // changes in the packet are ignored so we need to send it manually
@@ -85,7 +85,7 @@ index ae2a3ec8..7d2e5f78 100644
              throw CancelSendSignal.INSTANCE;
          }
  
-@@ -760,7 +762,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -763,7 +765,7 @@ public class DownstreamBridge extends PacketHandler
                  }
              }
  
@@ -94,7 +94,7 @@ index ae2a3ec8..7d2e5f78 100644
          }
  
          throw CancelSendSignal.INSTANCE;
-@@ -869,7 +871,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -872,7 +874,7 @@ public class DownstreamBridge extends PacketHandler
  
          if ( modified )
          {
@@ -103,7 +103,7 @@ index ae2a3ec8..7d2e5f78 100644
              throw CancelSendSignal.INSTANCE;
          }
      }
-@@ -972,4 +974,20 @@ public class DownstreamBridge extends PacketHandler
+@@ -1006,4 +1008,20 @@ public class DownstreamBridge extends PacketHandler
          server.setFirstLogin( false );
          bungee.getPluginManager().callEvent( event );
      }

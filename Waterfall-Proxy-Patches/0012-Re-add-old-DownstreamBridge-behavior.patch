@@ -1,14 +1,14 @@
-From 322b446d487031542904fafacc251283a1ae5d4f Mon Sep 17 00:00:00 2001
+From f36a834064668d56ef6f855105b2096b86f2c59f Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Fri, 31 Jan 2025 19:46:43 -0300
 Subject: [PATCH] Re-add old DownstreamBridge behavior.
 
 
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index 7964c114..9b86055e 100644
+index 90885c96..c867a7a0 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -105,15 +105,17 @@ public class DownstreamBridge extends PacketHandler
+@@ -108,15 +108,17 @@ public class DownstreamBridge extends PacketHandler
          }
  
          ServerInfo def = con.updateAndGetNextServer( server.getInfo() );
@@ -30,7 +30,7 @@ index 7964c114..9b86055e 100644
      }
  
      @Override
-@@ -136,15 +138,17 @@ public class DownstreamBridge extends PacketHandler
+@@ -139,15 +141,17 @@ public class DownstreamBridge extends PacketHandler
          }
  
          ServerInfo def = con.updateAndGetNextServer( server.getInfo() );
