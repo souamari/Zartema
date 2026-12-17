@@ -1,12 +1,12 @@
-From 334c9157f2682d60dfde6f671c5df65fc2091e32 Mon Sep 17 00:00:00 2001
+From dd68bb58c6ea7610c087960981bd4d1c8e28cc0b Mon Sep 17 00:00:00 2001
 From: mari <maricantdecide@gmail.com>
 Date: Sat, 10 Aug 2019 13:17:29 -0300
-Subject: [PATCH] Correctly parse URL ports at fromLegacyText.
+Subject: [PATCH] Update TextComponent URL regex.
 
-It currently allows invalid ports, since validating numbers in Regex seems to be a nightmare.
+Fixes invalid URLs getting parsed from chat messages.
 
 diff --git a/chat/src/main/java/net/md_5/bungee/api/chat/TextComponent.java b/chat/src/main/java/net/md_5/bungee/api/chat/TextComponent.java
-index 50a82a63..713cf8c0 100644
+index 50a82a63..6009d134 100644
 --- a/chat/src/main/java/net/md_5/bungee/api/chat/TextComponent.java
 +++ b/chat/src/main/java/net/md_5/bungee/api/chat/TextComponent.java
 @@ -18,7 +18,7 @@ import net.md_5.bungee.api.ChatColor;
@@ -14,7 +14,7 @@ index 50a82a63..713cf8c0 100644
  {
  
 -    private static final Pattern url = Pattern.compile( "^(?:(https?)://)?([-\\w_\\.]{2,}\\.[a-z]{2,4})(/\\S*)?$" );
-+    private static final Pattern url = Pattern.compile( "^(?:(https?)://)?([-\\w_\\.]{2,}\\.[a-z]{2,4}(?::[0-9]{1,5}+)?)(/\\S*)?$" );
++    private static final Pattern url = Pattern.compile( "(?i)^(?:(https?)://)?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{0,58}[a-z0-9])(?::\\d{1,5})?)((?:/(?:[^\\p{Z}\\p{Cc}\"<>\\\\^`{|}%\\[\\]?#]++|%[0-9a-f]{2})*+)?(?:\\?(?:[^\\p{Z}\\p{Cc}\"<>\\\\^`{|}%#]++|%[0-9a-f]{2})*+)?(?:#(?:[^\\p{Z}\\p{Cc}\"<>\\\\^`{|}%#]++|%[0-9a-f]{2})*+)?)$" );
  
      /**
       * Converts the old formatting system that used
